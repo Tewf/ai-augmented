@@ -5,6 +5,11 @@ A pin move is recorded here, not in decisions/.
 
 ## [Unreleased]
 
+### Fixed
+
+- A member that cannot be cloned now fails the checks job instead of warning and dropping out of the scope-overlap
+  check (issue #1); `checks/test_workflow_clones.py` runs each clone loop against a member that does not exist.
+
 ### Changed
 
 - Pinned reader-ergonomics v1.24.2 (`65e4247`), from v1.21.0 (`2e5b6f0`): fixes that remove false findings in the sentence, term and figure checks, and `[defined_terms] cues`.

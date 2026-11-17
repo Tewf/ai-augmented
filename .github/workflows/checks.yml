@@ -61,7 +61,7 @@ jobs:
           module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
           print(*[name for name, _ in module.members_of(open('repository/README.md').read())])")
           for name in $members; do
-            [ -d "$name" ] || git clone --quiet --depth 1 "https://github.com/Tewf/$name" "$name" || echo "::warning::could not clone $name"
+            [ -d "$name" ] || git clone --quiet --depth 1 "https://github.com/Tewf/$name" "$name" || { echo "::error::could not clone $name"; exit 1; }
           done
       - name: Run the unit tests of checks/
         env:
@@ -98,7 +98,7 @@ jobs:
           module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
           print(*[name for name, _ in module.members_of(open('repository/README.md').read())])")
           for name in $members; do
-            git clone --quiet --depth 1 "https://github.com/Tewf/$name" "$name" || echo "::warning::could not clone $name"
+            git clone --quiet --depth 1 "https://github.com/Tewf/$name" "$name" || { echo "::error::could not clone $name"; exit 1; }
           done
       - name: Compare the scope tables
         run: python3 standard/checks/run.py repository --tiers program --only scope-overlap --judge none
